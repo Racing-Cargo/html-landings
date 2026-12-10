@@ -1,0 +1,988 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="MDF Soluciones Medio Ambientales — recolección, reciclaje y aprovechamiento de residuos reutilizables en Apodaca, Nuevo León."
+    />
+    <title>MDF Soluciones Medio Ambientales</title>
+    <link rel="icon" type="image/svg+xml" href="favicon-mdf.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --green-900: #143a2a;
+        --green-800: #1a4a35;
+        --green-700: #215844;
+        --lime: #b7d63a;
+        --lime-soft: #c9e45c;
+        --cream: #eef5e8;
+        --cream-2: #f5f9f1;
+        --white: #ffffff;
+        --ink: #163528;
+        --muted: #5a6f63;
+        --line: #d5e3d6;
+        --shadow: 0 18px 40px rgba(20, 58, 42, 0.12);
+        --container: 1140px;
+        --font: "Montserrat", "Segoe UI", sans-serif;
+        --radius: 18px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--font);
+        color: var(--ink);
+        background: var(--white);
+        line-height: 1.6;
+        text-rendering: optimizeLegibility;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input,
+      textarea {
+        font: inherit;
+      }
+
+      .skip-link {
+        position: absolute;
+        left: 1rem;
+        top: -100px;
+        z-index: 1000;
+        background: var(--lime);
+        color: var(--green-900);
+        padding: 0.75rem 1rem;
+        border-radius: 999px;
+        font-weight: 700;
+      }
+
+      .skip-link:focus {
+        top: 1rem;
+      }
+
+      .container {
+        width: min(calc(100% - 2.5rem), var(--container));
+        margin-inline: auto;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(213, 227, 214, 0.7);
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        min-height: 78px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.7rem;
+        color: var(--green-800);
+        flex-shrink: 0;
+      }
+
+      .brand-mark {
+        width: 42px;
+        height: 42px;
+        color: var(--lime);
+      }
+
+      .brand-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.05;
+      }
+
+      .brand-text strong {
+        font-size: 1.35rem;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+      }
+
+      .brand-text span {
+        font-size: 0.58rem;
+        font-weight: 600;
+        color: var(--muted);
+        letter-spacing: 0.01em;
+        max-width: 15ch;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+      }
+
+      .nav a {
+        font-size: 0.92rem;
+        font-weight: 600;
+        color: var(--green-800);
+      }
+
+      .nav a:hover {
+        color: var(--lime);
+      }
+
+      .menu-toggle {
+        display: none;
+        border: 0;
+        background: transparent;
+        padding: 0.4rem;
+        cursor: pointer;
+      }
+
+      .menu-toggle span {
+        display: block;
+        width: 22px;
+        height: 2px;
+        margin: 5px 0;
+        background: var(--green-800);
+        border-radius: 2px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        min-height: 46px;
+        padding: 0.8rem 1.25rem;
+        border-radius: 999px;
+        border: 2px solid transparent;
+        font-weight: 700;
+        font-size: 0.92rem;
+        cursor: pointer;
+        transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .btn-lime {
+        background: var(--lime);
+        color: var(--white);
+        box-shadow: 0 10px 24px rgba(183, 214, 58, 0.28);
+      }
+
+      .btn-lime:hover {
+        background: var(--lime-soft);
+      }
+
+      .btn-dark {
+        background: var(--green-800);
+        color: var(--white);
+      }
+
+      .btn-dark:hover {
+        background: var(--green-900);
+      }
+
+      .btn-outline {
+        background: transparent;
+        color: var(--green-800);
+        border-color: var(--green-800);
+      }
+
+      .btn-outline:hover {
+        background: rgba(26, 74, 53, 0.06);
+      }
+
+      .header-cta {
+        flex-shrink: 0;
+      }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+        min-height: min(78vh, 720px);
+        display: grid;
+        align-items: center;
+      }
+
+      .hero-media {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+      }
+
+      .hero-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        transform: scale(1.04);
+        animation: hero-zoom 14s ease-out forwards;
+      }
+
+      .hero-overlay {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(90deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.88) 34%, rgba(255, 255, 255, 0.35) 62%, rgba(255, 255, 255, 0.08) 100%),
+          linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05));
+      }
+
+      .hero-content {
+        padding: 5.5rem 0 4.5rem;
+        max-width: 560px;
+      }
+
+      .eyebrow {
+        margin: 0 0 0.85rem;
+        color: var(--lime);
+        font-size: 0.85rem;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+      }
+
+      .hero h1 {
+        margin: 0;
+        font-size: clamp(2.4rem, 5.2vw, 4rem);
+        line-height: 1.08;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        color: var(--green-800);
+        max-width: 11ch;
+      }
+
+      .hero h1 .highlight {
+        position: relative;
+        display: inline;
+        box-decoration-break: clone;
+        -webkit-box-decoration-break: clone;
+        background: linear-gradient(180deg, transparent 58%, rgba(183, 214, 58, 0.55) 58%, rgba(183, 214, 58, 0.55) 88%, transparent 88%);
+      }
+
+      .hero-lead {
+        margin: 1.15rem 0 0;
+        max-width: 34ch;
+        color: var(--muted);
+        font-size: 1.05rem;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.85rem;
+        margin-top: 1.8rem;
+      }
+
+      .features {
+        background: var(--cream);
+        padding: 2.4rem 0;
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+      }
+
+      .feature {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 0.9rem;
+        align-items: start;
+      }
+
+      .feature-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: rgba(183, 214, 58, 0.22);
+        color: var(--green-700);
+      }
+
+      .feature-icon svg {
+        width: 22px;
+        height: 22px;
+      }
+
+      .feature h3 {
+        margin: 0 0 0.25rem;
+        font-size: 1rem;
+        color: var(--green-800);
+      }
+
+      .feature p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .what {
+        padding: 5rem 0 4.5rem;
+      }
+
+      .what-grid {
+        display: grid;
+        grid-template-columns: 0.85fr 1.15fr;
+        gap: 2.5rem;
+        align-items: start;
+      }
+
+      .what h2,
+      .materials h2,
+      .clients h2 {
+        margin: 0;
+        font-size: clamp(2rem, 3.5vw, 3rem);
+        line-height: 1.1;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        color: var(--green-800);
+      }
+
+      .what-copy {
+        position: relative;
+        padding-left: 1.4rem;
+        color: var(--muted);
+        font-size: 1.05rem;
+        max-width: 48ch;
+      }
+
+      .what-copy::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.2rem;
+        bottom: 0.2rem;
+        width: 3px;
+        border-radius: 999px;
+        background: var(--lime);
+      }
+
+      .materials {
+        padding: 1rem 0 5rem;
+      }
+
+      .materials h2 {
+        margin-bottom: 1.8rem;
+      }
+
+      .materials h2 .mark {
+        position: relative;
+        display: inline-block;
+      }
+
+      .materials h2 .mark::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 8%;
+        bottom: 0.1em;
+        height: 0.28em;
+        background: rgba(183, 214, 58, 0.75);
+        border-radius: 999px;
+        z-index: -1;
+      }
+
+      .materials-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.15rem;
+      }
+
+      .material-card {
+        position: relative;
+        display: block;
+        overflow: hidden;
+        border-radius: 22px;
+        aspect-ratio: 16 / 11;
+        box-shadow: var(--shadow);
+        transition: transform 220ms ease;
+      }
+
+      .material-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .material-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .material-card span {
+        position: absolute;
+        left: 0.9rem;
+        bottom: 0.9rem;
+        padding: 0.45rem 0.85rem;
+        border-radius: 999px;
+        background: rgba(20, 58, 42, 0.88);
+        color: var(--white);
+        font-size: 0.82rem;
+        font-weight: 700;
+      }
+
+      .clients {
+        padding: 0 0 5rem;
+      }
+
+      .clients h2 {
+        margin-bottom: 2rem;
+      }
+
+      .logo-row {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 1.25rem;
+        align-items: center;
+      }
+
+      .client-logo {
+        display: grid;
+        place-items: center;
+        min-height: 72px;
+        padding: 0.75rem;
+        color: var(--green-800);
+        opacity: 0.78;
+        filter: grayscale(1);
+        transition: opacity 180ms ease, filter 180ms ease;
+      }
+
+      .client-logo:hover {
+        opacity: 1;
+        filter: none;
+      }
+
+      .client-logo svg,
+      .client-logo .wordmark {
+        max-width: 140px;
+        width: 100%;
+      }
+
+      .client-logo .wordmark {
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-align: center;
+        line-height: 1.15;
+        font-size: 0.95rem;
+      }
+
+      .client-logo .wordmark small {
+        display: block;
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+      }
+
+      .site-footer {
+        position: relative;
+        background: var(--cream);
+        padding: 2.4rem 0 2.2rem;
+        overflow: hidden;
+      }
+
+      .footer-wave {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: -1px;
+        height: 48px;
+        pointer-events: none;
+      }
+
+      .footer-wave svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      .footer-wave path {
+        fill: var(--white);
+      }
+
+      .footer-inner {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: 1.1fr 1.2fr auto;
+        gap: 1.5rem;
+        align-items: center;
+        padding-top: 1.2rem;
+      }
+
+      .footer-block {
+        display: grid;
+        gap: 0.85rem;
+      }
+
+      .footer-item {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 0.7rem;
+        align-items: start;
+        color: var(--green-800);
+        font-size: 0.92rem;
+        font-weight: 600;
+      }
+
+      .footer-item .icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: rgba(183, 214, 58, 0.25);
+        color: var(--green-700);
+      }
+
+      .footer-item .icon svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .footer-item span,
+      .footer-item a {
+        padding-top: 0.35rem;
+      }
+
+      .footer-item a:hover {
+        color: var(--lime);
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity 650ms ease, transform 650ms ease;
+      }
+
+      .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+      }
+
+      @keyframes hero-zoom {
+        from {
+          transform: scale(1.08);
+        }
+        to {
+          transform: scale(1.02);
+        }
+      }
+
+      @media (max-width: 980px) {
+        .menu-toggle {
+          display: inline-block;
+          order: 2;
+        }
+
+        .header-cta {
+          display: none;
+        }
+
+        .nav {
+          display: none;
+          position: absolute;
+          left: 0;
+          right: 0;
+          top: 78px;
+          flex-direction: column;
+          align-items: stretch;
+          gap: 0;
+          padding: 0.75rem 1.25rem 1rem;
+          background: var(--white);
+          border-bottom: 1px solid var(--line);
+        }
+
+        .nav.is-open {
+          display: flex;
+        }
+
+        .nav a {
+          padding: 0.75rem 0;
+          border-bottom: 1px solid var(--line);
+        }
+
+        .features-grid,
+        .materials-grid,
+        .logo-row,
+        .what-grid,
+        .footer-inner {
+          grid-template-columns: 1fr;
+        }
+
+        .logo-row {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .hero-content {
+          max-width: none;
+          padding-top: 4rem;
+        }
+
+        .footer-inner {
+          justify-items: start;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .container {
+          width: min(calc(100% - 1.5rem), var(--container));
+        }
+
+        .materials-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-actions {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .btn {
+          width: 100%;
+        }
+
+        .brand-text span {
+          display: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        .reveal,
+        .hero-media img,
+        .material-card,
+        .btn {
+          animation: none;
+          transition: none;
+        }
+
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="MDF Soluciones Medio Ambientales">
+          <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M24 6c1.2 7.2 4.2 11.5 9.5 15.2-4.6 1.4-7.7 4.2-9.5 8.8-1.8-4.6-4.9-7.4-9.5-8.8C19.8 17.5 22.8 13.2 24 6zm0 20.5c5.4 2.6 8.5 6.7 9.4 12.3-4-.8-7 .1-9.4 2.7-2.4-2.6-5.4-3.5-9.4-2.7.9-5.6 4-9.7 9.4-12.3z"
+            />
+          </svg>
+          <span class="brand-text">
+            <strong>MDF</strong>
+            <span>Soluciones Medio Ambientales</span>
+          </span>
+        </a>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="nav" id="site-nav" aria-label="Principal">
+          <a href="#que-hacemos">Qué hacemos</a>
+          <a href="#materiales">Materiales</a>
+          <a href="#clientes">Clientes</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+
+        <a class="btn btn-lime header-cta" href="#contacto">
+          Solicita recolección
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero-media" aria-hidden="true">
+          <img
+            src="https://images.pexels.com/photos/236705/pexels-photo-236705.jpeg?auto=compress&cs=tinysrgb&w=1600"
+            alt=""
+            width="1600"
+            height="1090"
+            fetchpriority="high"
+          />
+          <div class="hero-overlay"></div>
+        </div>
+        <div class="container hero-content">
+          <p class="eyebrow reveal">MDF</p>
+          <h1 id="hero-title" class="reveal">
+            Damos <span class="highlight">nueva vida</span> a los materiales.
+          </h1>
+          <p class="hero-lead reveal">
+            Recolección, reciclaje y aprovechamiento de residuos reutilizables.
+          </p>
+          <div class="hero-actions reveal">
+            <a class="btn btn-dark" href="#contacto">
+              Contáctanos
+              <span aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn-outline" href="#que-hacemos">Conoce más</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="features" aria-label="Beneficios">
+        <div class="container features-grid">
+          <article class="feature reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M7 17c2-5 5-8 10-10-1 4-3 7-7 10l-3 1zM5 19c2-1 3-2 4-4"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <div>
+              <h3>Compromiso ambiental</h3>
+              <p>Reciclamos, reutilizamos y reducimos.</p>
+            </div>
+          </article>
+          <article class="feature reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M19 8a7 7 0 00-12.5-4M5 16a7 7 0 0012.5 4"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M6.5 3.5v4h4M17.5 20.5v-4h-4"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <div>
+              <h3>Economía circular</h3>
+              <p>Aprovechamos los residuos para nuevos productos.</p>
+            </div>
+          </article>
+          <article class="feature reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M12 21s7-5.4 7-11a7 7 0 10-14 0c0 5.6 7 11 7 11z"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                />
+                <circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.8" />
+              </svg>
+            </div>
+            <div>
+              <h3>Operación local</h3>
+              <p>Ubicados en Apodaca, Nuevo León.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="what" id="que-hacemos" aria-labelledby="what-title">
+        <div class="container what-grid">
+          <h2 id="what-title" class="reveal">¿Qué hacemos?</h2>
+          <p class="what-copy reveal">
+            Nos hacemos cargo de reciclar el 100% de los residuos reutilizables
+            de tu empresa, oficina, casa y/o eventos, procesándolos para obtener
+            una nueva materia prima o un nuevo producto.
+          </p>
+        </div>
+      </section>
+
+      <section class="materials" id="materiales" aria-labelledby="materials-title">
+        <div class="container">
+          <h2 id="materials-title" class="reveal">
+            <span class="mark">Materiales</span> que reciclamos
+          </h2>
+          <div class="materials-grid">
+            <a class="material-card reveal" href="#contacto">
+              <img src="https://images.pexels.com/photos/23625701/pexels-photo-23625701.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Tarimas de madera apiladas" width="900" height="675" loading="lazy" />
+              <span>Tarimas / Pallets</span>
+            </a>
+            <a class="material-card reveal" href="#contacto">
+              <img src="https://images.pexels.com/photos/4498136/pexels-photo-4498136.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Cartón corrugado" width="900" height="1350" loading="lazy" />
+              <span>Cartón</span>
+            </a>
+            <a class="material-card reveal" href="#contacto">
+              <img src="https://images.pexels.com/photos/3735220/pexels-photo-3735220.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Envases Tetra Pak y plásticos" width="900" height="506" loading="lazy" />
+              <span>Tetra Pak</span>
+            </a>
+            <a class="material-card reveal" href="#contacto">
+              <img src="https://images.pexels.com/photos/2547565/pexels-photo-2547565.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Botellas PET reciclables" width="900" height="600" loading="lazy" />
+              <span>PET</span>
+            </a>
+            <a class="material-card reveal" href="#contacto">
+              <img src="https://images.pexels.com/photos/4226140/pexels-photo-4226140.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Papel para reciclaje" width="900" height="600" loading="lazy" />
+              <span>Papel</span>
+            </a>
+            <a class="material-card reveal" href="#contacto">
+              <img src="https://images.pexels.com/photos/2449452/pexels-photo-2449452.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Llantas para reciclaje" width="900" height="600" loading="lazy" />
+              <span>Llantas</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="clients" id="clientes" aria-labelledby="clients-title">
+        <div class="container">
+          <h2 id="clients-title" class="reveal">Nuestros clientes</h2>
+          <div class="logo-row">
+            <div class="client-logo reveal" aria-label="Ternium">
+              <div class="wordmark">ternium</div>
+            </div>
+            <div class="client-logo reveal" aria-label="Urban Block">
+              <div class="wordmark">URBAN<small>BLOCK</small></div>
+            </div>
+            <div class="client-logo reveal" aria-label="FRISA">
+              <div class="wordmark">FRISA</div>
+            </div>
+            <div class="client-logo reveal" aria-label="Racing Cargo">
+              <div class="wordmark">RACING<small>CARGO</small></div>
+            </div>
+            <div class="client-logo reveal" aria-label="AC Trading">
+              <div class="wordmark">AC<small>TRADING</small></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="contacto">
+      <div class="footer-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 48" preserveAspectRatio="none">
+          <path d="M0,28 C240,48 480,0 720,16 C960,32 1200,48 1440,12 L1440,0 L0,0 Z"></path>
+        </svg>
+      </div>
+      <div class="container footer-inner">
+        <div class="footer-block reveal">
+          <div class="footer-item">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M4 6h16v12H4V6zm0 0l8 7 8-7" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <a href="mailto:contacto@mdfsoluciones.com">Correo: contacto@mdfsoluciones.com</a>
+          </div>
+          <div class="footer-item">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M6.5 4.5h3l1.5 4-2 1.5a12 12 0 005.5 5.5l1.5-2 4 1.5v3a2 2 0 01-2.2 2A15.5 15.5 0 014.5 6.7a2 2 0 012-2.2z"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            <a href="tel:+528115441764">Celular: 81 1544 1764</a>
+          </div>
+        </div>
+
+        <div class="footer-block reveal">
+          <div class="footer-item">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 21s7-5.4 7-11a7 7 0 10-14 0c0 5.6 7 11 7 11z" stroke="currentColor" stroke-width="1.8" />
+                <circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.8" />
+              </svg>
+            </span>
+            <span>Operaciones: Callejón del Mezquital 1006, Apodaca, Nuevo León. 66630</span>
+          </div>
+        </div>
+
+        <a class="btn btn-dark reveal" href="mailto:contacto@mdfsoluciones.com">Contáctanos</a>
+      </div>
+    </footer>
+
+    <script>
+      const revealEls = document.querySelectorAll(".reveal");
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            }
+          },
+          { threshold: 0.14, rootMargin: "0px 0px -30px 0px" }
+        );
+
+        revealEls.forEach((el, index) => {
+          el.style.transitionDelay = `${Math.min(index % 5, 4) * 70}ms`;
+          observer.observe(el);
+        });
+      } else {
+        revealEls.forEach((el) => el.classList.add("is-visible"));
+      }
+
+      const toggle = document.querySelector(".menu-toggle");
+      const nav = document.querySelector("#site-nav");
+
+      if (toggle && nav) {
+        toggle.addEventListener("click", () => {
+          const open = nav.classList.toggle("is-open");
+          toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+
+        nav.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => {
+            nav.classList.remove("is-open");
+            toggle.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+    </script>
+  </body>
+</html>
