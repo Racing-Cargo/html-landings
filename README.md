@@ -11,7 +11,7 @@ Páginas estáticas en HTML puro (sin Node/Vite). Cada marca vive en su carpeta 
 | `rc-supplies/` | RC Supplies — empaque y tarimas de madera |
 | `mdf/` | MDF Soluciones Medio Ambientales — reciclaje |
 
-Cada carpeta trae su `index.html`, `favicon.svg` y `assets/`.
+Cada carpeta trae su `index.html`, `favicon.png` y `assets/`.
 
 ## Cómo verlas
 
