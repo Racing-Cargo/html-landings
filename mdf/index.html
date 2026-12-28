@@ -8,7 +8,7 @@
       content="MDF Soluciones Medio Ambientales — recolección, reciclaje y aprovechamiento de residuos reutilizables en Apodaca, Nuevo León."
     />
     <title>MDF Soluciones Medio Ambientales</title>
-    <link rel="icon" type="image/svg+xml" href="favicon-mdf.svg" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -110,35 +110,12 @@
       .brand {
         display: inline-flex;
         align-items: center;
-        gap: 0.7rem;
-        color: var(--green-800);
         flex-shrink: 0;
       }
 
-      .brand-mark {
-        width: 42px;
-        height: 42px;
-        color: var(--lime);
-      }
-
-      .brand-text {
-        display: flex;
-        flex-direction: column;
-        line-height: 1.05;
-      }
-
-      .brand-text strong {
-        font-size: 1.35rem;
-        font-weight: 800;
-        letter-spacing: 0.02em;
-      }
-
-      .brand-text span {
-        font-size: 0.58rem;
-        font-weight: 600;
-        color: var(--muted);
-        letter-spacing: 0.01em;
-        max-width: 15ch;
+      .brand img {
+        height: 52px;
+        width: auto;
       }
 
       .nav {
@@ -472,37 +449,21 @@
         place-items: center;
         min-height: 72px;
         padding: 0.75rem;
-        color: var(--green-800);
-        opacity: 0.78;
-        filter: grayscale(1);
-        transition: opacity 180ms ease, filter 180ms ease;
+        opacity: 0.88;
+        transition: opacity 180ms ease, transform 180ms ease;
       }
 
       .client-logo:hover {
         opacity: 1;
-        filter: none;
+        transform: translateY(-2px);
       }
 
-      .client-logo svg,
-      .client-logo .wordmark {
+      .client-logo img {
         max-width: 140px;
-        width: 100%;
-      }
-
-      .client-logo .wordmark {
-        font-weight: 800;
-        letter-spacing: 0.04em;
-        text-align: center;
-        line-height: 1.15;
-        font-size: 0.95rem;
-      }
-
-      .client-logo .wordmark small {
-        display: block;
-        font-size: 0.68rem;
-        font-weight: 600;
-        letter-spacing: 0.08em;
-        color: var(--muted);
+        max-height: 56px;
+        width: auto;
+        height: auto;
+        object-fit: contain;
       }
 
       .site-footer {
@@ -673,8 +634,8 @@
           width: 100%;
         }
 
-        .brand-text span {
-          display: none;
+        .brand img {
+          height: 42px;
         }
       }
 
@@ -704,16 +665,12 @@
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="#top" aria-label="MDF Soluciones Medio Ambientales">
-          <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
-            <path
-              fill="currentColor"
-              d="M24 6c1.2 7.2 4.2 11.5 9.5 15.2-4.6 1.4-7.7 4.2-9.5 8.8-1.8-4.6-4.9-7.4-9.5-8.8C19.8 17.5 22.8 13.2 24 6zm0 20.5c5.4 2.6 8.5 6.7 9.4 12.3-4-.8-7 .1-9.4 2.7-2.4-2.6-5.4-3.5-9.4-2.7.9-5.6 4-9.7 9.4-12.3z"
-            />
-          </svg>
-          <span class="brand-text">
-            <strong>MDF</strong>
-            <span>Soluciones Medio Ambientales</span>
-          </span>
+          <img
+            src="assets/logo-mdf.png"
+            alt="MDF Soluciones Medio Ambientales"
+            width="320"
+            height="146"
+          />
         </a>
 
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">
@@ -740,10 +697,10 @@
       <section class="hero" id="top" aria-labelledby="hero-title">
         <div class="hero-media" aria-hidden="true">
           <img
-            src="https://images.pexels.com/photos/236705/pexels-photo-236705.jpeg?auto=compress&cs=tinysrgb&w=1600"
+            src="assets/hero-warehouse.jpg"
             alt=""
-            width="1600"
-            height="1090"
+            width="1920"
+            height="640"
             fetchpriority="high"
           />
           <div class="hero-overlay"></div>
@@ -845,27 +802,27 @@
           </h2>
           <div class="materials-grid">
             <a class="material-card reveal" href="#contacto">
-              <img src="https://images.pexels.com/photos/23625701/pexels-photo-23625701.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Tarimas de madera apiladas" width="900" height="675" loading="lazy" />
+              <img src="assets/material-tarimas.jpg" alt="Tarimas de madera apiladas" width="1200" height="900" loading="lazy" />
               <span>Tarimas / Pallets</span>
             </a>
             <a class="material-card reveal" href="#contacto">
-              <img src="https://images.pexels.com/photos/4498136/pexels-photo-4498136.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Cartón corrugado" width="900" height="1350" loading="lazy" />
+              <img src="assets/material-carton.jpg" alt="Cartón corrugado" width="1200" height="800" loading="lazy" />
               <span>Cartón</span>
             </a>
             <a class="material-card reveal" href="#contacto">
-              <img src="https://images.pexels.com/photos/3735220/pexels-photo-3735220.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Envases Tetra Pak y plásticos" width="900" height="506" loading="lazy" />
+              <img src="assets/material-tetrapak.jpg" alt="Envases Tetra Pak y plásticos" width="800" height="1200" loading="lazy" />
               <span>Tetra Pak</span>
             </a>
             <a class="material-card reveal" href="#contacto">
-              <img src="https://images.pexels.com/photos/2547565/pexels-photo-2547565.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Botellas PET reciclables" width="900" height="600" loading="lazy" />
+              <img src="assets/material-pet.jpg" alt="Botellas PET reciclables" width="1200" height="800" loading="lazy" />
               <span>PET</span>
             </a>
             <a class="material-card reveal" href="#contacto">
-              <img src="https://images.pexels.com/photos/4226140/pexels-photo-4226140.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Papel para reciclaje" width="900" height="600" loading="lazy" />
+              <img src="assets/material-papel.jpg" alt="Papel para reciclaje" width="1200" height="800" loading="lazy" />
               <span>Papel</span>
             </a>
             <a class="material-card reveal" href="#contacto">
-              <img src="https://images.pexels.com/photos/2449452/pexels-photo-2449452.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Llantas para reciclaje" width="900" height="600" loading="lazy" />
+              <img src="assets/material-llantas.jpg" alt="Llantas para reciclaje" width="1200" height="800" loading="lazy" />
               <span>Llantas</span>
             </a>
           </div>
@@ -877,19 +834,19 @@
           <h2 id="clients-title" class="reveal">Nuestros clientes</h2>
           <div class="logo-row">
             <div class="client-logo reveal" aria-label="Ternium">
-              <div class="wordmark">ternium</div>
+              <img src="assets/client-ternium.png" alt="Ternium" width="480" height="156" loading="lazy" />
             </div>
-            <div class="client-logo reveal" aria-label="Urban Block">
-              <div class="wordmark">URBAN<small>BLOCK</small></div>
+            <div class="client-logo reveal" aria-label="Urban Dock">
+              <img src="assets/client-urban-dock.png" alt="Urban Dock" width="240" height="240" loading="lazy" />
             </div>
             <div class="client-logo reveal" aria-label="FRISA">
-              <div class="wordmark">FRISA</div>
+              <img src="assets/client-frisa.png" alt="FRISA" width="480" height="125" loading="lazy" />
             </div>
             <div class="client-logo reveal" aria-label="Racing Cargo">
-              <div class="wordmark">RACING<small>CARGO</small></div>
+              <img src="assets/client-racing-cargo.png" alt="Racing Cargo" width="480" height="108" loading="lazy" />
             </div>
-            <div class="client-logo reveal" aria-label="AC Trading">
-              <div class="wordmark">AC<small>TRADING</small></div>
+            <div class="client-logo reveal" aria-label="RC Trading">
+              <img src="assets/client-rc-trading.png" alt="RC Trading" width="369" height="240" loading="lazy" />
             </div>
           </div>
         </div>
