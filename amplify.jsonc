@@ -3,6 +3,6 @@
   "deploy": {
     "install": "true",
     "build": "true",
-    "output_directory": "mdf"
+    "output_directory": "."
   }
 }
