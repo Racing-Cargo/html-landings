@@ -1,0 +1,8 @@
+{
+  "name": "mdf-soluciones",
+  "deploy": {
+    "install": "true",
+    "build": "true",
+    "output_directory": "mdf"
+  }
+}
