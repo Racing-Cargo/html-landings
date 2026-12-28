@@ -1,0 +1,8 @@
+{
+  "name": "rc-supplies",
+  "deploy": {
+    "install": "true",
+    "build": "true",
+    "output_directory": "."
+  }
+}

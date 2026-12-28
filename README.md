@@ -13,6 +13,15 @@ Páginas estáticas en HTML puro (sin Node/Vite). Cada marca vive en su carpeta 
 
 Cada carpeta trae su `index.html`, `favicon.png` y `assets/`.
 
+## Amplify
+
+El `amplify.jsonc` de la raíz evita `npm install` y publica la carpeta raíz de cada app. En cada app de Amplify:
+
+| App | Root directory |
+| --- | --- |
+| MDF | `mdf` |
+| RC Supplies | `rc-supplies` |
+
 ## Cómo verlas
 
 Abre el `index.html` de la carpeta en el navegador, o desde esta raíz:
