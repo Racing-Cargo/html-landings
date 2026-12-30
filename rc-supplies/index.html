@@ -5,10 +5,10 @@
     <link rel="icon" type="image/png" href="favicon.png" />
     <link rel="apple-touch-icon" href="favicon.png" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="RC Supplies | Wooden Packaging &amp; Pallet Solutions" />
+    <meta property="og:title" content="RC Supplies | Soluciones en Tarimas y Embalajes de Madera" />
     <meta
       property="og:description"
-      content="RC Supplies — soluciones de empaque y tarimas de madera sostenibles para logística, transporte y exportación."
+      content="RC Supplies — soluciones de tarimas y embalajes de madera para logística, transporte y exportación."
     />
     <meta property="og:image" content="/og.png" />
     <meta property="og:image:width" content="512" />
@@ -18,9 +18,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="RC Supplies — soluciones de empaque y tarimas de madera sostenibles para logística, transporte y exportación."
+      content="RC Supplies — soluciones de tarimas y embalajes de madera para logística, transporte y exportación."
     />
-    <title>RC Supplies | Wooden Packaging &amp; Pallet Solutions</title>
+    <title>RC Supplies | Soluciones en Tarimas y Embalajes de Madera</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -176,22 +176,18 @@ textarea {
 
 .hero-content {
   padding: calc(var(--header-h) + 4.5rem) 0 7rem;
-  max-width: 640px;
+  max-width: 780px;
   margin-left: max(1.25rem, calc((100% - var(--container)) / 2));
   margin-right: auto;
 }
 
 .eyebrow {
   display: inline-block;
-  margin: 0 0 0.9rem;
-  padding: 0.35rem 0.75rem;
-  border-radius: 999px;
-  background: rgba(200, 224, 75, 0.16);
-  border: 1px solid rgba(200, 224, 75, 0.35);
+  margin: 0 0 0.7rem;
   color: var(--lime);
-  font-size: 0.72rem;
+  font-size: 0.82rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
@@ -201,12 +197,12 @@ textarea {
   line-height: 1.08;
   font-weight: 800;
   letter-spacing: -0.02em;
-  max-width: 11ch;
+  max-width: 22ch;
 }
 
 .hero-lead {
   margin: 1.2rem 0 0;
-  max-width: 34ch;
+  max-width: 42ch;
   font-size: 1.05rem;
   color: rgba(255, 255, 255, 0.9);
 }
@@ -418,18 +414,21 @@ textarea {
 .product-card img {
   width: min(100%, 280px);
   height: auto;
-  max-height: 180px;
+  max-height: 220px;
   object-fit: contain;
   background: transparent;
   filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.28));
 }
 
-.product-card span {
+.product-card .product-name {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.55rem;
   font-weight: 700;
   font-size: 1.02rem;
+  max-width: 22ch;
+  line-height: 1.25;
 }
 
 .product-card .arrow {
@@ -456,30 +455,50 @@ textarea {
 
 .quote-form {
   display: grid;
-  gap: 1rem;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem 0.85rem;
 }
 
 .form-row {
+  position: relative;
   display: grid;
   gap: 0.4rem;
 }
 
+.form-row.span-2,
+.form-status,
+.form-actions {
+  grid-column: 1 / -1;
+}
+
 .form-row label {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--green-800);
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .form-row input,
 .form-row textarea {
   width: 100%;
   border: 1.5px solid var(--line);
-  background: var(--field);
-  border-radius: 12px;
-  padding: 0.9rem 1rem;
+  background: var(--white);
+  border-radius: 999px;
+  padding: 0.9rem 1.15rem;
   color: var(--ink);
   outline: none;
   transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.form-row textarea {
+  border-radius: 22px;
+  min-height: 140px;
+  resize: vertical;
 }
 
 .form-row input:focus,
@@ -640,8 +659,12 @@ textarea {
     margin-inline: auto;
   }
 
+  .quote-form {
+    grid-template-columns: 1fr;
+  }
+
   .product-card img {
-    max-height: 160px;
+    max-height: 180px;
   }
 
   .contact-cta p {
@@ -745,29 +768,21 @@ textarea {
         <div class="container hero-content">
           <p class="eyebrow reveal">RC Supplies</p>
           <h1 id="hero-title" class="reveal">
-            Wooden Packaging &amp; Pallet Solutions
+            Soluciones en Tarimas y<br />
+            Embalajes de Madera
           </h1>
           <p class="hero-lead reveal">
-            Sustainable, high-quality wood solutions for logistics, transport,
-            and export operations.
+            Soluciones de madera de alta calidad para operaciones
+            logísticas, transporte y exportación.
           </p>
           <div class="hero-actions reveal">
             <a class="btn btn-primary" href="#quote">
-              Request a Quote
+              Solicitar cotización
               <span aria-hidden="true">→</span>
             </a>
             <a class="btn btn-ghost" href="#products">
-              View Catalog
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M12 3v12m0 0l4-4m-4 4l-4-4M5 19h14"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
+              Ver catálogo
+              <span aria-hidden="true">↓</span>
             </a>
           </div>
         </div>
@@ -781,11 +796,12 @@ textarea {
       <section class="about" id="about" aria-labelledby="about-title">
         <div class="container about-grid">
           <div class="about-copy reveal">
-            <h2 id="about-title">Who We Are</h2>
+            <h2 id="about-title">¿Quiénes somos?</h2>
             <p>
-              RC Supplies is a business unit of Racing Cargo focused on wooden
-              logistics solutions, pallet manufacturing, and export packaging,
-              with a strong commitment to quality and sustainability.
+              RC Supplies es una unidad de negocio de Racing Cargo
+              especializada en soluciones logísticas de madera,
+              fabricación de tarimas y empaques para exportación,
+              con un firme compromiso con la calidad y la sostenibilidad.
             </p>
           </div>
           <ul class="about-list">
@@ -803,8 +819,8 @@ textarea {
                 </svg>
               </span>
               <div>
-                <strong>Sustainable options</strong>
-                <span>New and recycled wood.</span>
+                <strong>Opciones sostenibles</strong>
+                <span>Madera nueva y reciclada.</span>
               </div>
             </li>
             <li class="reveal">
@@ -820,8 +836,8 @@ textarea {
                 </svg>
               </span>
               <div>
-                <strong>Custom-built solutions</strong>
-                <span>Designed for your cargo.</span>
+                <strong>Soluciones a la medida</strong>
+                <span>Hechas para tu carga.</span>
               </div>
             </li>
             <li class="reveal">
@@ -845,8 +861,8 @@ textarea {
                 </svg>
               </span>
               <div>
-                <strong>Quality and durability</strong>
-                <span>Reliable for local and international use.</span>
+                <strong>Calidad y durabilidad</strong>
+                <span>Confiables para uso local e internacional.</span>
               </div>
             </li>
           </ul>
@@ -860,37 +876,37 @@ textarea {
           </svg>
         </div>
         <div class="container">
-          <h2 id="products-title" class="reveal">Our Products</h2>
+          <h2 id="products-title" class="reveal">Nuestros productos</h2>
           <div class="product-grid">
             <a class="product-card reveal" href="#quote">
               <img
-                src="assets/product-barrotes.png"
-                alt="Barrotes de madera"
-                width="1400"
-                height="933"
+                src="assets/product-tarima.png"
+                alt="Tarima de madera"
+                width="900"
+                height="678"
                 loading="lazy"
               />
-              <span>Barrotes <span class="arrow" aria-hidden="true">→</span></span>
+              <span class="product-name">Tarimas <span class="arrow" aria-hidden="true">→</span></span>
             </a>
             <a class="product-card reveal" href="#quote">
               <img
-                src="assets/product-tarimas.png"
-                alt="Tarimas de madera"
-                width="1400"
-                height="933"
+                src="assets/product-cajas.png"
+                alt="Caja de madera para exportación"
+                width="900"
+                height="620"
                 loading="lazy"
               />
-              <span>Tarimas <span class="arrow" aria-hidden="true">→</span></span>
+              <span class="product-name">Cajas de exportación y Nacionales <span class="arrow" aria-hidden="true">→</span></span>
             </a>
             <a class="product-card reveal" href="#quote">
               <img
-                src="assets/product-tablas.png"
-                alt="Tablas de madera para empaque"
-                width="1400"
-                height="933"
+                src="assets/product-huacales.png"
+                alt="Huacal de madera para uso automotriz"
+                width="900"
+                height="1316"
                 loading="lazy"
               />
-              <span>Tablas <span class="arrow" aria-hidden="true">→</span></span>
+              <span class="product-name">Huacales Automotrices <span class="arrow" aria-hidden="true">→</span></span>
             </a>
           </div>
         </div>
@@ -904,38 +920,38 @@ textarea {
       <section class="quote" id="quote" aria-labelledby="quote-title">
         <div class="container quote-grid">
           <div class="quote-copy reveal">
-            <h2 id="quote-title">Request a Quote</h2>
+            <h2 id="quote-title">Solicita una cotización</h2>
             <p>
-              Need a standard pallet, custom packaging, or a specialized supply
-              solution? Send us your requirements and our team will get back to
-              you.
+              ¿Necesitas tarimas estándar, empaques a la medida
+              o una solución especializada? Envíanos tus
+              requerimientos y nuestro equipo se pondrá en contacto.
             </p>
           </div>
           <form class="quote-form reveal" id="quote-form" novalidate>
             <div class="form-row">
-              <label for="full-name">Full Name<span aria-hidden="true">*</span></label>
-              <input id="full-name" name="fullName" type="text" autocomplete="name" required />
+              <label for="full-name">Nombre completo</label>
+              <input id="full-name" name="fullName" type="text" autocomplete="name" placeholder="Nombre completo" required />
             </div>
             <div class="form-row">
-              <label for="company">Company<span aria-hidden="true">*</span></label>
-              <input id="company" name="company" type="text" autocomplete="organization" required />
+              <label for="company">Empresa</label>
+              <input id="company" name="company" type="text" autocomplete="organization" placeholder="Empresa" required />
             </div>
             <div class="form-row">
-              <label for="email">Email<span aria-hidden="true">*</span></label>
-              <input id="email" name="email" type="email" autocomplete="email" required />
+              <label for="email">Correo electrónico</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="Correo electrónico" required />
             </div>
             <div class="form-row">
-              <label for="phone">Phone</label>
-              <input id="phone" name="phone" type="tel" autocomplete="tel" />
+              <label for="phone">Teléfono</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Teléfono" />
             </div>
-            <div class="form-row">
-              <label for="message">Message</label>
-              <textarea id="message" name="message" rows="5"></textarea>
+            <div class="form-row span-2">
+              <label for="message">Mensaje</label>
+              <textarea id="message" name="message" rows="5" placeholder="Mensaje"></textarea>
             </div>
             <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
             <div class="form-actions">
               <button class="btn btn-primary" type="submit">
-                Request My Quote
+                Enviar solicitud
                 <span aria-hidden="true">→</span>
               </button>
             </div>
@@ -946,7 +962,7 @@ textarea {
       <section class="contact" id="contact" aria-labelledby="contact-title">
         <div class="container contact-grid">
           <div class="contact-info reveal">
-            <h2 id="contact-title">Contact Us</h2>
+            <h2 id="contact-title">Contáctanos</h2>
             <ul>
               <li>
                 <span class="icon-circle" aria-hidden="true">
@@ -993,7 +1009,7 @@ textarea {
             </ul>
           </div>
           <div class="contact-cta reveal">
-            <p>Let’s talk about your next project.</p>
+            <p>Hablemos de tu próximo proyecto.</p>
             <a class="btn btn-outline" href="mailto:supplies@racingcargo.com">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path
@@ -1004,7 +1020,7 @@ textarea {
                   stroke-linejoin="round"
                 />
               </svg>
-              Contact Me
+              Escríbenos
             </a>
           </div>
         </div>
@@ -1022,10 +1038,10 @@ textarea {
           />
         </a>
         <nav class="footer-nav" aria-label="Secciones">
-          <a href="#about">About</a>
-          <a href="#products">Products</a>
-          <a href="#quote">Quote</a>
-          <a href="#contact">Contact</a>
+          <a href="#about">Nosotros</a>
+          <a href="#products">Productos</a>
+          <a href="#quote">Cotización</a>
+          <a href="#contact">Contacto</a>
         </nav>
         <a class="partner-badge" href="#about" aria-label="Greenovations">
           <img
@@ -1112,7 +1128,7 @@ if (form) {
     }
 
     if (!valid) {
-      setStatus('Please complete the required fields to continue.', 'error')
+      setStatus('Completa los campos requeridos para continuar.', 'error')
       return
     }
 
@@ -1121,7 +1137,7 @@ if (form) {
 
     form.reset()
     setStatus(
-      'Thanks — your quote request was received. Our team will follow up shortly.',
+      'Gracias. Recibimos tu solicitud y nuestro equipo te contactará pronto.',
       'success',
     )
   })

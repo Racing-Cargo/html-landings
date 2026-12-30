@@ -185,7 +185,7 @@
 
       .btn-lime {
         background: var(--lime);
-        color: var(--white);
+        color: var(--green-900);
         box-shadow: 0 10px 24px rgba(183, 214, 58, 0.28);
       }
 
@@ -306,28 +306,26 @@
 
       .feature {
         display: grid;
-        grid-template-columns: auto 1fr;
-        gap: 0.9rem;
-        align-items: start;
+        justify-items: center;
+        text-align: center;
+        gap: 0.55rem;
       }
 
       .feature-icon {
         width: 42px;
         height: 42px;
-        border-radius: 50%;
         display: grid;
         place-items: center;
-        background: rgba(183, 214, 58, 0.22);
         color: var(--green-700);
       }
 
       .feature-icon svg {
-        width: 22px;
-        height: 22px;
+        width: 28px;
+        height: 28px;
       }
 
       .feature h3 {
-        margin: 0 0 0.25rem;
+        margin: 0;
         font-size: 1rem;
         color: var(--green-800);
       }
@@ -336,10 +334,28 @@
         margin: 0;
         color: var(--muted);
         font-size: 0.92rem;
+        max-width: 18ch;
       }
 
       .what {
+        position: relative;
         padding: 5rem 0 4.5rem;
+        overflow: hidden;
+      }
+
+      .what-deco {
+        position: absolute;
+        right: -4%;
+        top: 8%;
+        width: min(42vw, 460px);
+        pointer-events: none;
+        opacity: 0.95;
+      }
+
+      .what-deco svg {
+        display: block;
+        width: 100%;
+        height: auto;
       }
 
       .what-grid {
@@ -615,6 +631,11 @@
           grid-template-columns: 1fr;
         }
 
+        .what-deco {
+          width: min(70vw, 280px);
+          opacity: 0.55;
+        }
+
         .logo-row {
           grid-template-columns: repeat(2, 1fr);
         }
@@ -798,6 +819,15 @@
       </section>
 
       <section class="what" id="que-hacemos" aria-labelledby="what-title">
+        <div class="what-deco" aria-hidden="true">
+          <svg viewBox="0 0 460 220" fill="none">
+            <path d="M40 148c48-62 92-78 148-62 42 12 68 48 118 36 46-11 78-48 154-28" stroke="#c5e36a" stroke-width="10" stroke-linecap="round" opacity=".85"/>
+            <path d="M86 118c10-28 28-40 28-40s8 22 2 42" stroke="#8fbf3a" stroke-width="3" stroke-linecap="round"/>
+            <path d="M114 78c-4-16 6-30 6-30s14 10 16 26" stroke="#8fbf3a" stroke-width="3" stroke-linecap="round"/>
+            <path d="M248 92c8-22 24-32 24-32s4 20-2 36" stroke="#8fbf3a" stroke-width="3" stroke-linecap="round"/>
+            <path d="M276 64c-2-16 10-28 10-28s12 12 12 26" stroke="#8fbf3a" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
         <div class="container what-grid">
           <h2 id="what-title" class="reveal">¿Qué hacemos?</h2>
           <p class="what-copy reveal">
@@ -819,12 +849,12 @@
               <span>Tarimas / Pallets</span>
             </a>
             <a class="material-card reveal" href="#contacto">
-              <img src="assets/material-carton.jpg" alt="Cartón corrugado" width="1200" height="800" loading="lazy" />
+              <img src="assets/material-carton.jpg" alt="Cajas de cartón apiladas" width="1400" height="933" loading="lazy" />
               <span>Cartón</span>
             </a>
             <a class="material-card reveal" href="#contacto">
-              <img src="assets/material-tetrapak.jpg" alt="Envases Tetra Pak y plásticos" width="800" height="1200" loading="lazy" />
-              <span>Tetra Pak</span>
+              <img src="assets/material-polipropileno.jpg" alt="Pellets de polipropileno" width="1400" height="933" loading="lazy" />
+              <span>Polipropileno</span>
             </a>
             <a class="material-card reveal" href="#contacto">
               <img src="assets/material-pet.jpg" alt="Botellas PET reciclables" width="1200" height="800" loading="lazy" />
@@ -835,8 +865,8 @@
               <span>Papel</span>
             </a>
             <a class="material-card reveal" href="#contacto">
-              <img src="assets/material-llantas.jpg" alt="Llantas para reciclaje" width="1200" height="800" loading="lazy" />
-              <span>Llantas</span>
+              <img src="assets/material-subproductos.jpg" alt="Viruta de madera como subproducto industrial" width="1400" height="933" loading="lazy" />
+              <span>Subproductos industriales</span>
             </a>
           </div>
         </div>
@@ -855,11 +885,11 @@
             <div class="client-logo reveal" aria-label="FRISA">
               <img src="assets/client-frisa.png" alt="FRISA" width="480" height="125" loading="lazy" />
             </div>
-            <div class="client-logo reveal" aria-label="Racing Cargo">
-              <img src="assets/client-racing-cargo.png" alt="Racing Cargo" width="480" height="108" loading="lazy" />
+            <div class="client-logo reveal" aria-label="GE Vernova">
+              <img src="assets/client-ge-vernova.png" alt="GE Vernova" width="640" height="148" loading="lazy" />
             </div>
-            <div class="client-logo reveal" aria-label="RC Trading">
-              <img src="assets/client-rc-trading.png" alt="RC Trading" width="369" height="240" loading="lazy" />
+            <div class="client-logo reveal" aria-label="Signode">
+              <img src="assets/client-signode.png" alt="Signode" width="640" height="143" loading="lazy" />
             </div>
           </div>
         </div>
