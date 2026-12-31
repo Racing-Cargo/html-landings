@@ -498,7 +498,7 @@
       .site-footer {
         position: relative;
         background: var(--cream);
-        padding: 2.4rem 0 2.2rem;
+        padding: 1.2rem 0 2.4rem;
         overflow: hidden;
       }
 
@@ -570,6 +570,153 @@
         color: var(--lime);
       }
 
+      .contact-panel {
+        position: relative;
+        z-index: 1;
+        padding: 3.4rem 0 1.2rem;
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 2.5rem 0;
+        align-items: start;
+      }
+
+      .contact-copy {
+        padding-right: 2.2rem;
+      }
+
+      .contact-copy h2 {
+        margin: 0;
+        font-size: clamp(2rem, 3.5vw, 3rem);
+        line-height: 1.1;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        color: var(--green-800);
+        max-width: 10ch;
+      }
+
+      .contact-copy p {
+        margin: 1.1rem 0 0;
+        color: var(--muted);
+        font-size: 1.02rem;
+        max-width: 34ch;
+      }
+
+      .contact-form {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem 0.9rem;
+        padding-left: 2.2rem;
+        border-left: 3px solid var(--lime);
+      }
+
+      .form-row {
+        display: grid;
+        gap: 0.4rem;
+      }
+
+      .form-row.span-2,
+      .form-status,
+      .form-actions {
+        grid-column: 1 / -1;
+      }
+
+      .form-row label {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--green-800);
+      }
+
+      .form-row input,
+      .form-row textarea {
+        width: 100%;
+        border: 1.5px solid #d7e4d4;
+        background: var(--white);
+        border-radius: 14px;
+        padding: 0.9rem 1rem;
+        color: var(--ink);
+        outline: none;
+      }
+
+      .form-row textarea {
+        min-height: 140px;
+        resize: vertical;
+      }
+
+      .form-row input:focus,
+      .form-row textarea:focus {
+        border-color: var(--green-700);
+        box-shadow: 0 0 0 4px rgba(33, 88, 68, 0.12);
+      }
+
+      .form-row input.is-invalid,
+      .form-row textarea.is-invalid {
+        border-color: #c04545;
+      }
+
+      .form-actions {
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .form-status {
+        margin: 0;
+        font-size: 0.92rem;
+        font-weight: 600;
+      }
+
+      .form-status[data-state="success"] {
+        color: var(--green-800);
+      }
+
+      .form-status[data-state="error"] {
+        color: #8d2626;
+      }
+
+      .hp {
+        position: absolute;
+        left: -9999px;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
+
+      .footer-inner {
+        margin-top: 2.6rem;
+        padding-top: 0;
+      }
+
+      .footer-item {
+        align-items: start;
+      }
+
+      .footer-item .icon {
+        background: transparent;
+        width: 22px;
+        height: 22px;
+        margin-top: 0.15rem;
+      }
+
+      .footer-item span,
+      .footer-item a {
+        padding-top: 0;
+      }
+
+      .footer-item small {
+        display: block;
+        font-weight: 700;
+        color: var(--green-800);
+      }
+
+      .footer-item a,
+      .footer-item .detail {
+        display: block;
+        font-weight: 600;
+      }
+
       .reveal {
         opacity: 0;
         transform: translateY(16px);
@@ -627,8 +774,19 @@
         .materials-grid,
         .logo-row,
         .what-grid,
+        .contact-grid,
+        .contact-form,
         .footer-inner {
           grid-template-columns: 1fr;
+        }
+
+        .contact-copy {
+          padding-right: 0;
+        }
+
+        .contact-form {
+          padding-left: 0;
+          border-left: 0;
         }
 
         .what-deco {
@@ -902,6 +1060,55 @@
           <path d="M0,28 C240,48 480,0 720,16 C960,32 1200,48 1440,12 L1440,0 L0,0 Z"></path>
         </svg>
       </div>
+      <div class="container contact-panel">
+        <div class="contact-grid">
+          <div class="contact-copy reveal">
+            <h2>Hablemos de tus materiales.</h2>
+            <p>
+              ¿Tienes materiales reciclables que necesitas gestionar?
+              Cuéntanos qué tipo de residuos generas y nuestro equipo te
+              ayudará a encontrar la mejor solución.
+            </p>
+          </div>
+          <form class="contact-form reveal" id="contact-form" action="https://formsubmit.co/contacto@mdfsoluciones.com" method="POST" novalidate>
+            <input type="hidden" name="_subject" value="Nueva solicitud desde el sitio de MDF" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_captcha" value="false" />
+            <div class="hp" aria-hidden="true">
+              <label for="company-website">No llenar</label>
+              <input id="company-website" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            </div>
+            <div class="form-row">
+              <label for="full-name">Nombre completo *</label>
+              <input id="full-name" name="Nombre completo" type="text" autocomplete="name" placeholder="Tu nombre" required />
+            </div>
+            <div class="form-row">
+              <label for="company">Empresa *</label>
+              <input id="company" name="Empresa" type="text" autocomplete="organization" placeholder="Nombre de tu empresa" required />
+            </div>
+            <div class="form-row">
+              <label for="email">Correo electrónico *</label>
+              <input id="email" name="Correo electrónico" type="email" autocomplete="email" placeholder="correo@empresa.com" required />
+              <input type="hidden" name="_replyto" id="reply-to" value="" />
+            </div>
+            <div class="form-row">
+              <label for="phone">Teléfono</label>
+              <input id="phone" name="Teléfono" type="tel" autocomplete="tel" placeholder="81 0000 0000" />
+            </div>
+            <div class="form-row span-2">
+              <label for="message">Mensaje</label>
+              <textarea id="message" name="Mensaje" rows="5" placeholder="Cuéntanos qué materiales generas y en qué cantidad"></textarea>
+            </div>
+            <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
+            <div class="form-actions">
+              <button class="btn btn-lime" type="submit">
+                Enviar solicitud
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
       <div class="container footer-inner">
         <div class="footer-block reveal">
           <div class="footer-item">
@@ -910,7 +1117,10 @@
                 <path d="M4 6h16v12H4V6zm0 0l8 7 8-7" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
               </svg>
             </span>
-            <a href="mailto:contacto@mdfsoluciones.com">Correo: contacto@mdfsoluciones.com</a>
+            <span>
+              <small>Correo:</small>
+              <a href="mailto:contacto@mdfsoluciones.com">contacto@mdfsoluciones.com</a>
+            </span>
           </div>
           <div class="footer-item">
             <span class="icon" aria-hidden="true">
@@ -923,7 +1133,10 @@
                 />
               </svg>
             </span>
-            <a href="tel:+528115441764">Celular: 81 1544 1764</a>
+            <span>
+              <small>Celular:</small>
+              <a href="tel:+528115441764">81 1544 1764</a>
+            </span>
           </div>
         </div>
 
@@ -935,11 +1148,19 @@
                 <circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.8" />
               </svg>
             </span>
-            <span>Operaciones: Callejón del Mezquital 1006, Apodaca, Nuevo León. 66630</span>
+            <span>
+              <small>Operaciones</small>
+              <span class="detail">Callejón del Mezquital 1006,<br />Apodaca, Nuevo León. 66630</span>
+            </span>
           </div>
         </div>
 
-        <a class="btn btn-dark reveal" href="mailto:contacto@mdfsoluciones.com">Contáctanos</a>
+        <a class="btn btn-dark reveal" href="mailto:contacto@mdfsoluciones.com">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none">
+            <path d="M4 6h16v12H4V6zm0 0l8 7 8-7" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+          </svg>
+          Contáctanos
+        </a>
       </div>
     </footer>
 
@@ -981,6 +1202,112 @@
             nav.classList.remove("is-open");
             toggle.setAttribute("aria-expanded", "false");
           });
+        });
+      }
+
+      const form = document.querySelector("#contact-form");
+      const statusEl = document.querySelector("#form-status");
+
+      function setStatus(message, state) {
+        if (!statusEl) return;
+        statusEl.hidden = !message;
+        statusEl.textContent = message;
+        statusEl.dataset.state = state || "";
+      }
+
+      function validateEmail(value) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      }
+
+      if (form) {
+        form.addEventListener("submit", async (event) => {
+          event.preventDefault();
+
+          const data = new FormData(form);
+          const fullName = String(data.get("Nombre completo") || "").trim();
+          const company = String(data.get("Empresa") || "").trim();
+          const email = String(data.get("Correo electrónico") || "").trim();
+          const phone = String(data.get("Teléfono") || "").trim();
+          const message = String(data.get("Mensaje") || "").trim();
+          const honey = String(data.get("_honey") || "").trim();
+          const replyTo = form.querySelector("#reply-to");
+          if (replyTo instanceof HTMLInputElement) replyTo.value = email;
+
+          const fields = {
+            fullName: form.elements.namedItem("Nombre completo"),
+            company: form.elements.namedItem("Empresa"),
+            email: form.elements.namedItem("Correo electrónico"),
+          };
+
+          Object.values(fields).forEach((field) => {
+            if (field instanceof HTMLElement) field.classList.remove("is-invalid");
+          });
+
+          let valid = true;
+          if (!fullName && fields.fullName instanceof HTMLElement) {
+            fields.fullName.classList.add("is-invalid");
+            valid = false;
+          }
+          if (!company && fields.company instanceof HTMLElement) {
+            fields.company.classList.add("is-invalid");
+            valid = false;
+          }
+          if ((!email || !validateEmail(email)) && fields.email instanceof HTMLElement) {
+            fields.email.classList.add("is-invalid");
+            valid = false;
+          }
+
+          if (!valid) {
+            setStatus("Completa los campos requeridos para continuar.", "error");
+            return;
+          }
+
+          if (honey) {
+            form.reset();
+            setStatus("Gracias. Recibimos tu solicitud y te contactaremos pronto.", "success");
+            return;
+          }
+
+          const submitBtn = form.querySelector('button[type="submit"]');
+          if (submitBtn) submitBtn.disabled = true;
+          setStatus("Enviando…", "");
+
+          try {
+            const response = await fetch("https://formsubmit.co/ajax/contacto@mdfsoluciones.com", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Accept: "application/json",
+              },
+              body: JSON.stringify({
+                "Nombre completo": fullName,
+                Empresa: company,
+                "Correo electrónico": email,
+                Teléfono: phone || "No indicado",
+                Mensaje: message || "Sin mensaje",
+                _subject: "Nueva solicitud desde el sitio de MDF",
+                _replyto: email,
+                _template: "table",
+                _captcha: "false",
+              }),
+            });
+            const result = await response.json();
+            const ok = String(result.success) === "true";
+            const needsActivation = /activat/i.test(String(result.message || ""));
+
+            if (!ok && !needsActivation) {
+              setStatus("No pudimos enviar tu solicitud. Escríbenos a contacto@mdfsoluciones.com.", "error");
+              return;
+            }
+
+            form.reset();
+            setStatus("Gracias. Recibimos tu solicitud y te contactaremos pronto.", "success");
+          } catch (error) {
+            HTMLFormElement.prototype.submit.call(form);
+            return;
+          } finally {
+            if (submitBtn) submitBtn.disabled = false;
+          }
         });
       }
     </script>
